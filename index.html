@@ -7,17 +7,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <style>
-/* ===== BASE STYLES ===== */
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
 body{background: linear-gradient(135deg,#ff4e8e,#ff8fab);color:white;overflow-x:hidden;position:relative;}
-
-/* LOCK SCREEN */
 #lockScreen{position:fixed;width:100%;height:100vh;background: linear-gradient(135deg,#ff4e8e,#ff8fab);display:flex;justify-content:center;align-items:center;flex-direction:column;z-index:999;text-align:center;transition:0.8s ease;padding:20px;}
 #lockScreen h1{font-family:'Dancing Script',cursive;font-size:3rem;text-align:center;}
 input{margin-top:20px;padding:12px 20px;border-radius:30px;border:none;text-align:center;font-size:1rem;}
 button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:pointer;transition:0.3s;font-weight:bold;}
-
-/* HERO */
 .hero{min-height:100vh;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:20px;opacity:0;transform:translateY(30px);transition:1s ease;}
 .show-section{opacity:1 !important;transform:translateY(0) !important;}
 .hero h1{font-family:'Dancing Script',cursive;font-size:3rem;}
@@ -26,12 +21,8 @@ button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:p
 .sinceBadge{margin-top:10px;font-size:1rem;padding:8px 20px;border-radius:30px;background:rgba(255,255,255,0.2);backdrop-filter:blur(8px);display:inline-block;animation:pulseBadge 2s infinite;}
 @keyframes pulseBadge{0%{transform:scale(1);}50%{transform:scale(1.1);}100%{transform:scale(1);}}
 .typewriter{margin-top:20px;max-width:700px;min-height:180px;font-size:1.2rem;line-height:1.5;text-align:center;}
-
-/* TIMER */
 .timer{margin-top:20px;font-size:1.2rem;font-weight:bold;text-shadow:0 0 10px #fff,0 0 20px #ffb3c6,0 0 30px #ff4e8e;animation:glow 2s infinite alternate;}
 @keyframes glow{from{ text-shadow:0 0 5px #fff;}to{ text-shadow:0 0 25px #ff4e8e;}}
-
-/* GALLERY */
 .gallery{background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);padding:60px 20px;text-align:center;opacity:0;transform:translateY(30px);transition:1s ease; min-height:100vh;}
 .gallery h2{font-family:'Dancing Script',cursive;font-size:2.5rem;color:#fff;margin-bottom:20px;}
 .photos{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:25px;max-width:1100px;margin-left:auto;margin-right:auto;}
@@ -43,16 +34,12 @@ button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:p
 .photo-card:hover .caption{opacity:1;}
 .delete-btn{position:absolute;top:5px;right:5px;background:red;color:white;border:none;padding:5px 10px;border-radius:20px;cursor:pointer;font-size:0.8rem;opacity:0.8;transition:0.3s;}
 .delete-btn:hover{opacity:1;transform:scale(1.1);}
-
-/* PROPOSAL */
 .proposal{min-height:100vh;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;opacity:0;transform:translateY(30px);transition:1s ease;}
 #yesBtn{background:white;color:#ff4e8e;animation:yesPulse 2s infinite;}
 @keyframes yesPulse{0%{box-shadow:0 0 0px #fff;}50%{box-shadow:0 0 20px #fff;}100%{box-shadow:0 0 0px #fff;}}
 .no{background:black;color:white;}
 .heart{position:fixed;bottom:-20px;font-size:20px;animation:float 6s linear infinite;pointer-events:none;}
 @keyframes float{from{transform:translateY(0);}to{transform:translateY(-100vh);}}
-
-/* TIMELINE */
 .timeline{min-height:100vh;background: rgba(255, 240, 245,0.2);padding:80px 20px;text-align:center;opacity:0;transform:translateY(30px);transition:1s ease;}
 .timeline h2{font-family:'Dancing Script',cursive;font-size:3rem;margin-bottom:40px;color:#ff4e8e;text-shadow:0 0 10px #fff;}
 .timeline-container{display:flex;flex-direction:column;align-items:center;gap:30px;max-width:700px;margin:0 auto;}
@@ -60,30 +47,20 @@ button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:p
 .timeline-card:hover{transform: translateY(-10px) scale(1.03);box-shadow: 0 15px 30px rgba(255,78,142,0.5);}
 .timeline-card .date{font-weight:bold;color:#fff;margin-bottom:10px;}
 .timeline-card .event{font-size:1.1rem;color:#ffe6f0;}
-
-/* MESSAGES */
 .messages{min-height:80vh;padding:60px 20px;text-align:center;background: rgba(255, 200, 220,0.2);backdrop-filter:blur(8px);opacity:0;transform:translateY(30px);transition:1s ease;}
 .messages h2{font-family:'Dancing Script',cursive;font-size:2.8rem;color:#ff4e8e;margin-bottom:40px;}
 .message-container{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;}
 .message-card{background: rgba(255,255,255,0.15);backdrop-filter: blur(10px);padding:25px 20px;border-radius:20px;font-size:1.2rem;color:#fff;cursor:pointer;transition:transform 0.5s, box-shadow 0.5s;}
 .message-card:hover{transform:scale(1.05);box-shadow:0 10px 30px rgba(255,78,142,0.4);}
-
-/* GOALS */
 .goals{min-height:80vh;padding:60px 20px;text-align:center;background: rgba(255, 220, 235,0.2);backdrop-filter:blur(8px);opacity:0;transform:translateY(30px);transition:1s ease;}
 .goals h2{font-family:'Dancing Script',cursive;font-size:2.8rem;color:#ff4e8e;margin-bottom:40px;}
 .goal-container{display:flex;flex-wrap:wrap;justify-content:center;gap:25px;}
 .goal-card{background: rgba(255,255,255,0.15);backdrop-filter:blur(10px);padding:25px 20px;border-radius:20px;font-size:1.2rem;color:#fff;cursor:pointer;transition:transform 0.5s, box-shadow 0.5s;}
 .goal-card:hover{transform:scale(1.05);box-shadow:0 10px 30px rgba(255,78,142,0.4);}
-
-/* COUNTDOWN */
 .countdown{min-height:50vh;padding:60px 20px;text-align:center;opacity:0;transform:translateY(30px);transition:1s ease;}
 .countdown h2{font-family:'Dancing Script',cursive;font-size:2.8rem;color:#ff4e8e;margin-bottom:20px;}
-
-/* PETALS */
 .petal{position:fixed;top:-50px;font-size:24px;color:#ffb3c6;animation:fall 8s linear infinite;pointer-events:none;}
 @keyframes fall{0%{transform:translateY(0) rotate(0deg);}100%{transform:translateY(100vh) rotate(360deg);}}
-
-/* ===== RESPONSIVE MOBILE ===== */
 @media (max-width: 768px) {
     body{font-size:14px;}
     .hero h1{font-size:2.2rem;}
@@ -107,7 +84,6 @@ button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:p
 </head>
 <body>
 
-<!-- LOCKSCREEN -->
 <div id="lockScreen">
 <h1>Enter Our Anniversary 💕</h1>
 <input type="password" id="pass" placeholder="Enter Date">
@@ -117,7 +93,6 @@ button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:p
 <button onclick="unlock()">Unlock My Heart 💖</button>
 </div>
 
-<!-- HERO -->
 <section id="forever-section" class="hero">
 <h1>To My Forever ❤️</h1>
 <div class="hero-subheading">"Every moment with you is my favorite memory 💕"</div>
@@ -126,7 +101,6 @@ button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:p
 <div class="timer" id="relationshipTime"></div>
 </section>
 
-<!-- GALLERY -->
 <section class="gallery">
 <h2>Our Beautiful Memories 📸</h2>
 <form id="uploadForm" style="margin-bottom:20px;">
@@ -136,7 +110,6 @@ button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:p
 <div class="photos" id="photoContainer"></div>
 </section>
 
-<!-- TIMELINE -->
 <section class="timeline">
 <h2>Our Love Journey ✨</h2>
 <div class="timeline-container">
@@ -145,7 +118,6 @@ button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:p
 </div>
 </section>
 
-<!-- MESSAGES -->
 <section class="messages">
 <h2>Our Special Messages 💌</h2>
 <div class="message-container">
@@ -155,7 +127,6 @@ button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:p
 </div>
 </section>
 
-<!-- GOALS -->
 <section class="goals">
 <h2>Our Goals & Dreams 🌟</h2>
 <div class="goal-container">
@@ -165,13 +136,11 @@ button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:p
 </div>
 </section>
 
-<!-- COUNTDOWN -->
 <section class="countdown">
 <h2>Countdown to Our Next Anniversary ⏳</h2>
 <div id="nextAnniversary"></div>
 </section>
 
-<!-- PROPOSAL -->
 <section class="proposal">
 <h1>Will You Be Mine Forever? 💍</h1>
 <button id="yesBtn" onclick="celebrate()">YES 💖</button>
@@ -181,9 +150,7 @@ button{margin-top:15px;padding:10px 25px;border:none;border-radius:30px;cursor:p
 <audio autoplay loop><source src="love-song.mp3"></audio>
 
 <script>
-/* =========================
-LOCK SCREEN
-========================= */
+// LOCK SCREEN
 function unlock(){
   const password="01-07-25";
   const passInput=document.getElementById("pass");
@@ -201,20 +168,16 @@ document.getElementById("showPass").addEventListener("change", ()=>{
   passInput.type = document.getElementById("showPass").checked ? "text":"password";
 });
 
-/* =========================
-TYPEWRITER
-========================= */
+// TYPEWRITER
 const text=`Since January 7, 2025, my life has been more colorful and meaningful because of you. Every smile, every laugh, and every moment we share is my favorite memory. I love you endlessly, and I will always choose you.
 From the quiet mornings when we wake up together, to the late nights filled with our laughter and dreams, you make every second feel magical. Your touch warms my heart, your voice soothes my soul, and your presence turns ordinary days into extraordinary adventures.
 I cherish the way we understand each other without words, the little inside jokes that only we share, and the countless moments where just being near you feels like home. You are my confidant, my partner, my inspiration, and my greatest joy.
 With you, even the simplest things—like holding hands, sharing a meal, or watching the sunset—become treasures I will carry forever. I promise to stand by you through every challenge, celebrate every victory, and create a lifetime of memories that we will look back on with smiles and gratitude.
-I love you not only for who you are, but for how I am when I am with you—better, happier, and more complete. You are my forever, my heart, my dream come true, and I will always choose you, today, tomorrow, and for all the days of our lives. ❤️`; // short for brevity
+I love you not only for who you are, but for how I am when I am with you—better, happier, and more complete. You are my forever, my heart, my dream come true, and I will always choose you, today, tomorrow, and for all the days of our lives. ❤️`;
 let i=0;
 function typing(){if(i<text.length){document.getElementById("loveText").innerHTML+=text.charAt(i);i++;setTimeout(typing,35);}}typing();
 
-/* =========================
-TIMER
-========================= */
+// TIMER
 const startDate=new Date("January 7, 2025 00:00:00");
 setInterval(()=>{
 const now=new Date();
@@ -226,21 +189,15 @@ if(months<0){years--;months+=12;}
 document.getElementById("relationshipTime").innerHTML=`Together for ${years} years, ${months} months, and ${days} days 💞`;
 },1000);
 
-/* =========================
-HEARTS
-========================= */
+// HEARTS
 function createHeart(){const heart=document.createElement("div");heart.classList.add("heart");heart.innerHTML="💖";heart.style.left=Math.random()*100+"vw";heart.style.fontSize=(Math.random()*25+10)+"px";heart.style.animationDuration=(4+Math.random()*3)+"s";heart.style.opacity=Math.random()*0.8+0.2;document.body.appendChild(heart);setTimeout(()=>heart.remove(),6000);}
 setInterval(createHeart,300);
 
-/* =========================
-PETALS
-========================= */
+// PETALS
 function createPetal(){const petal=document.createElement("div");petal.classList.add("petal");petal.innerHTML="🌸";petal.style.left=Math.random()*100+"vw";petal.style.fontSize=(Math.random()*20+15)+"px";document.body.appendChild(petal);setTimeout(()=>petal.remove(),8000);}
 setInterval(createPetal,400);
 
-/* =========================
-NO BUTTON
-========================= */
+// NO BUTTON
 const noBtn=document.getElementById("noBtn");
 const yesBtn=document.getElementById("yesBtn");
 let scale=1;
@@ -252,14 +209,10 @@ noBtn.addEventListener("mouseover",()=>{
   yesBtn.style.transform="scale("+scale+")";
 });
 
-/* =========================
-CELEBRATE
-========================= */
+// CELEBRATE
 function celebrate(){confetti({particleCount:250,spread:120,origin:{y:0.6}});alert("You just made me the happiest person alive 💖");}
 
-/* =========================
-COUNTDOWN
-========================= */
+// COUNTDOWN
 const nextDate=new Date("July 1, 2026 00:00:00");
 const countdown=document.getElementById("nextAnniversary");
 setInterval(()=>{
@@ -272,9 +225,7 @@ setInterval(()=>{
   countdown.innerHTML=`${days}d ${hours}h ${mins}m ${secs}s`;
 },1000);
 
-/* =========================
-SCROLL REVEAL
-========================= */
+// SCROLL REVEAL
 const revealSections=document.querySelectorAll(".timeline,.messages,.goals,.countdown");
 window.addEventListener('scroll',()=>{
   revealSections.forEach(sec=>{
@@ -283,28 +234,42 @@ window.addEventListener('scroll',()=>{
   });
 });
 
-/* =========================
-JS IMAGE UPLOAD & DELETE
-========================= */
-const uploadForm=document.getElementById("uploadForm");
-const imageInput=document.getElementById("imageInput");
-const photoContainer=document.getElementById("photoContainer");
+// IMAGE UPLOAD WITH LOCALSTORAGE
+const uploadForm = document.getElementById("uploadForm");
+const imageInput = document.getElementById("imageInput");
+const photoContainer = document.getElementById("photoContainer");
 
-uploadForm.addEventListener("submit",e=>{
-  e.preventDefault();
-  const file=imageInput.files[0];
-  if(!file){alert("Select an image!"); return;}
-  const reader=new FileReader();
-  reader.onload=function(e){
-    const div=document.createElement("div");
-    div.className="photo-card";
-    div.innerHTML=`<img src="${e.target.result}" alt="Memory"><div class="caption">💞 Our special moment</div><button class="delete-btn">Delete</button>`;
+let savedImages = JSON.parse(localStorage.getItem("galleryImages")) || [];
+savedImages.forEach(src => addImageCard(src));
+
+function addImageCard(src){
+    const div = document.createElement("div");
+    div.className = "photo-card";
+    div.innerHTML = `<img src="${src}" alt="Memory"><div class="caption">💞 Our special moment</div><button class="delete-btn">Delete</button>`;
     photoContainer.prepend(div);
-    div.querySelector(".delete-btn").addEventListener("click",()=>div.remove());
-  }
-  reader.readAsDataURL(file);
-  uploadForm.reset();
+
+    div.querySelector(".delete-btn").addEventListener("click", ()=>{
+        div.remove();
+        savedImages = savedImages.filter(img => img !== src);
+        localStorage.setItem("galleryImages", JSON.stringify(savedImages));
+    });
+}
+
+uploadForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const file = imageInput.files[0];
+    if(!file){ alert("Select an image!"); return; }
+    const reader = new FileReader();
+    reader.onload = function(e){
+        const src = e.target.result;
+        savedImages.push(src);
+        localStorage.setItem("galleryImages", JSON.stringify(savedImages));
+        addImageCard(src);
+    }
+    reader.readAsDataURL(file);
+    uploadForm.reset();
 });
 </script>
 </body>
 </html>
+
